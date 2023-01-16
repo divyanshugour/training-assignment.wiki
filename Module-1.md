@@ -1,1 +1,1 @@
-I configured my user.name & user.email.
+This is my Module 1 wiki page.
