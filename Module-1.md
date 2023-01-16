@@ -1,0 +1,1 @@
+I configured my user.name & user.email.
