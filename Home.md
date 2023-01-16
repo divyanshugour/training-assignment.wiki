@@ -1,1 +1,1 @@
-Welcome to the training-assignment wiki!
+Wiki of internship assignments & day to day updates.
