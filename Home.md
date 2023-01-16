@@ -1,1 +1,1 @@
-Wiki of internship assignments & day to day updates.
+### Wiki of internship assignments & day-to-day updates.
