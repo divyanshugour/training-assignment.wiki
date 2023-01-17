@@ -46,4 +46,6 @@ Note: Git has been using SHA-1 to calculate a hash for each commit.
 
 **_9. Checkout, Reset and Revert_**:
 
-**_10. Cherry Pick_**:
+**_10. Cherry Pick_**: git cherry-pick is a powerful command that enables arbitrary Git commits to be picked by reference and appended to the current working HEAD. Cherry picking is the act of picking a commit from a branch and applying it to another.
+
+`git cherry-pick commitSha` `git cherry-pick commitSHA --no-commit` 
