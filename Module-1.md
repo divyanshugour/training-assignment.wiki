@@ -14,6 +14,7 @@ Some basic commands used with git config:
 `git config --global alias.last 'log -1 HEAD'`
 
 **_2. Repository_**: Repositories in git contain a collection of files of various different versions of a Project. Command to initialize a new repository is `git init`. Command to clone a repository on local device is `git clone https://github.com/libgit2/libgit2`. Command to add files in the repository is `git add` 
+
 Note: SVN(Apache Sub Version) is also a version control system like git but SVN is centralised and git is decentralised.
 
 **_3. Commit_**: The git commit command captures a snapshot of the project's currently staged changes. Git commit is different from SVN commit. SVN Commit make changes in the central repo whereas git commit captures a snapshot of current changes that are made in the files that are staged. Some basic command that we use with git commit are:
@@ -27,3 +28,9 @@ Note: SVN(Apache Sub Version) is also a version control system like git but SVN 
 **_4. Stages of a file_**: In git we have different stages of a file like untraced, unmodified, modified, and staged. These stages are basically record of the file changes.
 
 ![](https://git-scm.com/book/en/v2/images/lifecycle.png)
+
+**_5. gitignore_**: Git can specify which files or parts of your project should be ignored by Git using a .gitignore file. Git will not track files and folders specified in .gitignore.
+
+**_6. Diffing**: Diffing is a function that takes two input data sets and outputs the changes between them. git diff is a multi-use Git command that when executed runs a diff function on Git data sources. Basically it gives us the details of updations in new file in compare with last staged file.
+
+
