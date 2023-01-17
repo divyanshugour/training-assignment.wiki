@@ -32,5 +32,18 @@ Note: SVN(Apache Sub Version) is also a version control system like git but SVN 
 **_5. gitignore_**: Git can specify which files or parts of your project should be ignored by Git using a .gitignore file. Git will not track files and folders specified in .gitignore.
 
 **_6. Diffing_**: Diffing is a function that takes two input data sets and outputs the changes between them. git diff is a multi-use Git command that when executed runs a diff function on Git data sources. Basically it gives us the details of updations in new file in compare with last staged file.
+`git diff`
 
+**_7. Branching_**: Braching is a concept that is used to keep the main code unquestionable. for doing branching in git we use below commands.
 
+`git branch` `git branch <branch_name>` `git branch -d <branch_name>` `git branch -D <branch_name>` `git brach -m <new_branch_name>` `git branch -a` `git push origin --delete crazy-experiment` `git push origin :crazy-experiment`
+
+Note: Git has been using SHA-1 to calculate a hash for each commit.
+
+**_8. Log command_**: The git log command displays all of the commits in a repository’s history. There are multiple flags available to use with the `git log` command. Some commands that we use frequently. 
+
+`git log --oneline` `git log --stat` `git log --patch` `git log --graph`
+
+**_9. Checkout, Reset and Revert_**:
+
+**_10. Cherry Pick_**:
