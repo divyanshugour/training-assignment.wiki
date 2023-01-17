@@ -1,12 +1,29 @@
 # GitHub
-**1. Configuration - Git config**: The git config command is a convenience function that is used to set Git configuration values on a global or local project level. Git config helps us to create a powerful, customized Git workflow. The git config command can accept arguments to specify which configuration level to operate on. The following configuration levels are available:
+**_1. Configuration - Git config_**: The git config command is a convenience function that is used to set Git configuration values on a global or local project level. Git config helps us to create a powerful, customized Git workflow. The git config command can accept arguments to specify which configuration level to operate on. The following configuration levels are available:
 1. Local
 2. Global
 3. System
-Some basic commands use with git congif:
+
+Some basic commands used with git config:
 
 `git config --local`
 `git config --global`
 `git config --system`
 `git config --local --edit`
+`git config --global color.ui false`
 `git config --global alias.last 'log -1 HEAD'`
+
+**_2. Repository_**: Repositories in git contain a collection of files of various different versions of a Project. Command to initialize a new repository is `git init`. Command to clone a repository on local device is `git clone https://github.com/libgit2/libgit2`. Command to add files in the repository is `git add` 
+Note: SVN(Apache Sub Version) is also a version control system like git but SVN is centralised and git is decentralised.
+
+**_3. Commit_**: The git commit command captures a snapshot of the project's currently staged changes. Git commit is different from SVN commit. SVN Commit make changes in the central repo whereas git commit captures a snapshot of current changes that are made in the files that are staged. Some basic command that we use with git commit are:
+
+`git commit -a`
+`git commit -m 'message'`
+`git commit --amend -m 'new message'`
+`git status`
+`git commit -am 'message'`
+
+**_4. Stages of a file_**: In git we have different stages of a file like untraced, unmodified, modified, and staged. These stages are basically record of the file changes.
+
+![](https://git-scm.com/book/en/v2/images/lifecycle.png)
