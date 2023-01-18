@@ -7,6 +7,7 @@
 Some basic commands used with git config:
 
 `git config --local` jhasdkjhsadjhsd
+
 `git config --global`
 `git config --system`
 `git config --local --edit`
