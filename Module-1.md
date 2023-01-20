@@ -76,15 +76,15 @@ Note: Git has been using SHA-1 to calculate a hash for each commit.
 
 **_18. Forking_**: The Forking Workflow is fundamentally different than other popular Git workflows. Instead of using a single server-side repository to act as the “central” codebase, it gives every developer their own server-side repository. This means that each contributor has not one, but two Git repositories: a private local one and a public server-side one. The Forking Workflow is most often seen in public open-source projects.
 
-# GitHub
+# Hashing
 
 Hashing in Java is the technique that enables us to store the data in the form of key-value pairs, by modifying the original key using the hash function so that we can use these modified keys as the index of an array and store the associated data at that index location in the Hash table for each key.
 
-Chaining: Although the hash function should minimize the collision, if it still happens then we can use an array of LinkedList as a hash table to store data, the fundamental idea is for each hash table slot to point to a linked list of records with the same hash value. This technique is called the chaining type of hashing in java.
+_**Chaining:**_ Although the hash function should minimize the collision, if it still happens then we can use an array of LinkedList as a hash table to store data, the fundamental idea is for each hash table slot to point to a linked list of records with the same hash value. This technique is called the chaining type of hashing in java.
 
 ![image](https://user-images.githubusercontent.com/78845422/213627394-82e383df-6480-4a98-a05d-75a736697785.png)
 
-Double hashing is a technique that reduces clustering in an optimized way. In this technique, the increments for the probing sequence are computed by using another hash function. We use another hash function hash2(x) and look for the i*hash2(x) slot in the ith rotation. 
+_**Double hashing**_ is a technique that reduces clustering in an optimized way. In this technique, the increments for the probing sequence are computed by using another hash function. We use another hash function hash2(x) and look for the i*hash2(x) slot in the ith rotation. 
 
 let hash(x) be the slot index computed using a hash function.  
 
@@ -96,7 +96,7 @@ If (hash(x) + 2*hash2(x)) % S is also full, then we try (hash(x) + 3*hash2(x)) %
 
 ![image](https://user-images.githubusercontent.com/78845422/213627469-dc0f4d8d-06eb-4741-93e7-9ea89445176f.png)
 
-In linear probing, the hash table is searched sequentially that starts from the original location of the hash. If in case the location that we get is already occupied, then we check for the next location.
+_**In linear probing,**_ the hash table is searched sequentially that starts from the original location of the hash. If in case the location that we get is already occupied, then we check for the next location.
 
 Let hash(x) be the slot index computed using a hash function and S be the table size 
 
@@ -106,7 +106,7 @@ If (hash(x) + 2) % S is also full, then we try (hash(x) + 3) % S
 …………………………………………..
 …………………………………………..
 
-Quadratic probing is a method with the help of which we can solve the problem of clustering that was discussed above.  This method is also known as the mid-square method. In this method, we look for the i2‘th slot in the ith iteration. We always start from the original hash location. If only the location is occupied then we check the other slots.
+_**Quadratic probing**_ is a method with the help of which we can solve the problem of clustering that was discussed above.  This method is also known as the mid-square method. In this method, we look for the i2‘th slot in the ith iteration. We always start from the original hash location. If only the location is occupied then we check the other slots.
 
 let hash(x) be the slot index computed using hash function.  
 
@@ -116,5 +116,5 @@ If (hash(x) + 2*2) % S is also full, then we try (hash(x) + 3*3) % S
 …………………………………………..
 …………………………………………..
 
-Random Probing
+_**Random Probing**_
 Suppose that the hash table has b buckets. In linear open addressing the buckets are examined in the order (f(k)+i) % b, 0 <= i < b, where k is the key of the element being searched for. In random probing a pseudo-random number generator is used to obtain a random sequence R(i), 1 <= i < b where R(1), R(2), ... R(b-1) is a permutation of [1, 2, ..., b-1]. The buckets are examined in the order f(k), (f(k)+R(i)) % b, 1 <= i < b.
