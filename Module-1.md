@@ -15,7 +15,7 @@ Some basic commands used with git config:
 
 **_2. Repository_**: Repositories in git contain a collection of files of various different versions of a Project. Command to initialize a new repository is `git init`. Command to clone a repository on local device is `git clone https://github.com/libgit2/libgit2`. Command to add files in the repository is `git add` 
 
-Note: SVN(Apache Sub Version) is also a version control system like git but SVN is centralised and git is decentralised.
+**Note: SVN(Apache Sub Version) is also a version control system like git but SVN is centralised and git is decentralised.**
 
 **_3. Commit_**: The git commit command captures a snapshot of the project's currently staged changes. Git commit is different from SVN commit. SVN Commit make changes in the central repo whereas git commit captures a snapshot of current changes that are made in the files that are staged. Some basic command that we use with git commit are:
 
@@ -75,6 +75,25 @@ Note: Git has been using SHA-1 to calculate a hash for each commit.
 **_17. Pull Request_**: GitHub uses the Git pull request. It is a request that we send to the author of the repository to add our code to the master branch that we updated or added to the forked repository.
 
 **_18. Forking_**: The Forking Workflow is fundamentally different than other popular Git workflows. Instead of using a single server-side repository to act as the “central” codebase, it gives every developer their own server-side repository. This means that each contributor has not one, but two Git repositories: a private local one and a public server-side one. The Forking Workflow is most often seen in public open-source projects.
+
+# Data Structures
+
+
+_**1. Linked list:**_ LinkedList is implemented by creating a Node class and creating a new node every time and appending it at the end of the LinkedList. I used a bubble sorting algorithm for sorting the LinkedList. deletion and updating can be done by easily traversing in the LinkedList.
+
+**Note: Better algorithms can be used for sorting the LinkedList like merge Sort and Quick Sort.**
+
+_**2. Stack:**_ Stack is implemented by LinkedList by keeping a top pointer at the start of the LinkedList. inserting an element adds an element at the start of the LinkedList. Pop operation removes an element from the start of LinkedList. Updation is done by easily traversing through the LinkedList.
+
+_**3. Queue:**_  Queue is implemented by LinkedList by keeping two Pointers front and rear at the start and the end of the LinkedList. Adding enqueue operation adds one element at the end of the LinkedList and the dequeue operation removes one element from the start of LinkedList.
+
+_**4. Tree:**_ Tree is implemented by creating a Node class with three variables data, left and right. Adding and removing of Node is done by traversing through the tree and finding the position for adding a new element. It is a BST so it is already sorted. 
+
+**Note: for sorting first we need to convert this Tree into an AVL tree and then we can perform rotation operations for sorting the tree.**
+
+5. Graph: 
+
+6. Hash Map: 
 
 # Hashing
 
