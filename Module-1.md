@@ -89,9 +89,13 @@ _**Double hashing**_ is a technique that reduces clustering in an optimized way.
 let hash(x) be the slot index computed using a hash function.  
 
 If slot hash(x) % S is full, then we try (hash(x) + 1*hash2(x)) % S
+
 If (hash(x) + 1*hash2(x)) % S is also full, then we try (hash(x) + 2*hash2(x)) % S
+
 If (hash(x) + 2*hash2(x)) % S is also full, then we try (hash(x) + 3*hash2(x)) % S
+
 …………………………………………..
+
 …………………………………………..
 
 ![image](https://user-images.githubusercontent.com/78845422/213627469-dc0f4d8d-06eb-4741-93e7-9ea89445176f.png)
@@ -101,9 +105,13 @@ _**In linear probing,**_ the hash table is searched sequentially that starts fro
 Let hash(x) be the slot index computed using a hash function and S be the table size 
 
 If slot hash(x) % S is full, then we try (hash(x) + 1) % S
+
 If (hash(x) + 1) % S is also full, then we try (hash(x) + 2) % S
+
 If (hash(x) + 2) % S is also full, then we try (hash(x) + 3) % S 
+
 …………………………………………..
+
 …………………………………………..
 
 _**Quadratic probing**_ is a method with the help of which we can solve the problem of clustering that was discussed above.  This method is also known as the mid-square method. In this method, we look for the i2‘th slot in the ith iteration. We always start from the original hash location. If only the location is occupied then we check the other slots.
@@ -111,9 +119,13 @@ _**Quadratic probing**_ is a method with the help of which we can solve the prob
 let hash(x) be the slot index computed using hash function.  
 
 If slot hash(x) % S is full, then we try (hash(x) + 1*1) % S
+
 If (hash(x) + 1*1) % S is also full, then we try (hash(x) + 2*2) % S
+
 If (hash(x) + 2*2) % S is also full, then we try (hash(x) + 3*3) % S
+
 …………………………………………..
+
 …………………………………………..
 
 _**Random Probing**_
