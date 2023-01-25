@@ -4,20 +4,19 @@ In Java, access control tells the program how much access a variable, class, or 
 
 ## Declare Classes
 
-class className {
-
-  //Body of the class
-
-}
+ class className {
+ 
+   //Body of the class
+ 
+ }
 
 ## Declare Interfaces
 
-interface <interface_name>{  
-      
+    interface <interface_name>{  
     // declare constant fields  
     // declare methods that abstract   
     // by default.  
-}  
+    }  
 
 ## Declare Class Members
 
