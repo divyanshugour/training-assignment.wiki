@@ -4,11 +4,11 @@ In Java, access control tells the program how much access a variable, class, or 
 
 ## Declare Classes
 
-`class className {
+`class className {`
 
-  //Body of the class
+  `//Body of the class`
 
-}`
+`}`
 
 ## Declare Interfaces
 
