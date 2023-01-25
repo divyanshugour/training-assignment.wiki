@@ -60,6 +60,42 @@ Public: The access level of a public modifier is everywhere. It can be accessed 
 
 ## Arrays, Enums
 
+Java array is an object which contains elements of a similar data type. Additionally, The elements of an array are stored in a contiguous memory location. It is a data structure where we store similar elements. We can store only a fixed set of elements in a Java array.
+
+There are two types of array.
+
+1. Single Dimensional Array
+
+class Testarray{  
+public static void main(String args[]){  
+int a[]=new int[3];//declaration and instantiation  
+a[0]=10;//initialization  
+a[1]=20;  
+a[2]=70;    
+//traversing array  
+for(int i=0;i<a.length;i++)//length is the property of array  
+System.out.println(a[i]);  
+}}  
+
+2. Multidimensional Array
+
+int[][] myNumbers = { {1, 2, 3, 4}, {5, 6, 7} };
+
+Java supports the feature of an anonymous array, so you don't need to declare the array while passing an array to the method.
+
+//Java Program to demonstrate the way of passing an anonymous array  
+//to method.  
+public class TestAnonymousArray{  
+//creating a method which receives an array as a parameter  
+static void printArray(int arr[]){  
+for(int i=0;i<arr.length;i++)  
+System.out.println(arr[i]);  
+}  
+  
+public static void main(String args[]){  
+printArray(new int[]{10,22,44,66});//passing anonymous array to method  
+}}  
+
 
 
 ## Naming Conventions
