@@ -4,11 +4,11 @@ In Java, access control tells the program how much access a variable, class, or 
 
 ## Declare Classes
 
- class className {
+    class className {
  
-   //Body of the class
+    //Body of the class
  
- }
+    }
 
 ## Declare Interfaces
 
@@ -33,16 +33,16 @@ Parameterized Constructor
 
 Destructor is used to free that memory allocated during initialization. Generally, in java, we don’t need to call the destructor explicitly. Java has a feature of automatic garbage collection.
 
-class Employee {
-Employee() { //This is constructor. It has same name as class name.
-System.out.println("This is the default constructor");
-}
-} 
+     class Employee {
+     Employee() { //This is constructor. It has same name as class name.
+     System.out.println("This is the default constructor");
+     }
+     } 
 
-protected void finalize()  
-{  
-System.out.println("Object is destroyed by the Garbage Collector");  
-}  
+     protected void finalize()  
+     {  
+     System.out.println("Object is destroyed by the Garbage Collector");  
+     }  
 
 ## Access Modifiers (Public, Private, Protected)
 
@@ -82,35 +82,35 @@ There are two types of array.
 
 1. Single Dimensional Array
 
-class Testarray{  
-public static void main(String args[]){  
-int a[]=new int[3];//declaration and instantiation 
-a[0]=10;//initialization 
-a[1]=20;  
-a[2]=70;    
-//traversing array  
-for(int i=0;i<a.length;i++)//length is the property of array  
-System.out.println(a[i]);  
-}}  
+     class Testarray{  
+     public static void main(String args[]){  
+     int a[]=new int[3];//declaration and instantiation 
+     a[0]=10;//initialization 
+     a[1]=20;  
+     a[2]=70;    
+     //traversing array  
+     for(int i=0;i<a.length;i++)//length is the property of array  
+     System.out.println(a[i]);  
+     }}  
 
 2. Multidimensional Array
 
-int[][] myNumbers = { {1, 2, 3, 4}, {5, 6, 7} };
+     int[][] myNumbers = { {1, 2, 3, 4}, {5, 6, 7} };
 
 Java supports the feature of an anonymous array, so you don't need to declare the array while passing an array to the method.
 
-//Java Program to demonstrate the way of passing an anonymous array  
-//to method.  
-public class TestAnonymousArray{  
-//creating a method which receives an array as a parameter  
-static void printArray(int arr[]){  
-for(int i=0;i<arr.length;i++)  
-System.out.println(arr[i]);  
-}  
-  
-public static void main(String args[]){  
-printArray(new int[]{10,22,44,66});//passing anonymous array to method  
-}}  
+     //Java Program to demonstrate the way of passing an anonymous array  
+     //to method.  
+     public class TestAnonymousArray{  
+     //creating a method which receives an array as a parameter  
+     static void printArray(int arr[]){  
+     for(int i=0;i<arr.length;i++)  
+     System.out.println(arr[i]);  
+     }  
+       
+     public static void main(String args[]){  
+     printArray(new int[]{10,22,44,66});//passing anonymous array to method  
+     }}  
 
 
 
