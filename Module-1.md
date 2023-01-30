@@ -69,6 +69,32 @@ Note: Git has been using SHA-1 to calculate a hash for each commit.
 `git pull <remote>` `git pull --no-commit <remote>` `git pull --verbose` `git push <remote> <branch>` `git push <remote> --all`
 
 **_15. GitHub & GitLab_**: 
+GitLab: GitLab is a repository hosting manager tool that is developed by GitLab Inc and is used for the software development process. It provides a variety of management by which we can streamline our collaborative workflow for completing the software development lifecycle. It also allows us to import the repository from Google Code, Bitbucket, etc. 
+Following are some features of GitLab: 
+
+Open-source community edition repository management platform.
+
+Easy Maintaining of a repository on a server.
+
+Offers tools like Group Milestones, Time Tracking and Issue Tracker, etc. for effective development.
+
+More Spontaneous User interface and authentication features.
+
+User Permission and Branch protection are enhanced.
+
+
+GitHub: GitHub is a repository hosting service tool that features collaboration and access control. It is a platform for programmers to fix bugs together and host open-source projects. GitHub is designed for the developers and to help them track their changes into a project through the repository. 
+Following are some features of GitHub: 
+
+Specifies milestones and labels to the projects.
+
+Comparison view between branches is allowed.
+
+GitHub Pages allows us to publish and host websites within GitHub.
+
+Syntax highlight feature.
+
+It allows third-party API integrations for bug tracking and cloud hosting.
 
 **_16. Merge Request_**: GitLab uses the Git merge request. It is a request that we send to the author of the repository to add our code to the master branch that we updated or added to the forked repository.
 
