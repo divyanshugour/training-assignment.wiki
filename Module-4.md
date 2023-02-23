@@ -67,4 +67,25 @@ reducer is a function that takes the accumulated value and the next item in the 
      [1, 2, 3].reduce(sum);
      // 6
 
+### Currying in Functional Programming
+
+Currying is another tool used heavily in functional code. The arity of a function refers to how many arguments it receives.
+
+Currying a function turns a function that has an arity of more than 1, to 1. It does this by returning an inner function to take the next argument. Here's an example:
+
+     function add(firstNum, secondNum){
+	     return firstNum + secondNum;
+     }
+
+     // Lets curry this function
+
+     function curryAdd(firstNum){
+  	     return function(secondNum){
+                 return firstNum + secondNum;
+         }
+     }
+
+
+
+
 
