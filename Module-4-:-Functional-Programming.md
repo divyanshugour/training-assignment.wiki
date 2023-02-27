@@ -85,6 +85,48 @@ Currying a function turns a function that has an arity of more than 1, to 1. It 
          }
      }
 
+### Recursion
+
+Recursion allows us to stop mutating state variables, for one.
+
+There are also certain data structures (tree structures) that are more efficient when solved with recursion. They generally require less code, so some coders like the readability of recursion.
+
+     function recurse(start, end){
+         if (start == end) {
+             console.log(end)
+             return;
+         } else {
+             console.log(start)
+             return recurse(start+1, end)
+         }
+     }
+
+
+### Function composition
+
+Function composition allows us to take two or more functions and turn them into one function that does exactly what the two functions (or more) do.
+
+     function add10(num) {
+     	 return num + 10;
+     }
+     function add100(num) {
+         return num + 100;
+     }
+
+     // We can compose these two down to =>
+     function composed(num){
+	  return add10(add100(num));
+     }
+
+Composition allows you to structure your code out of re-usable functions, to stop repeating yourself. You can start to treat functions like small building blocks you can combine together to achieve a more complicated output.
+
+These then become the "units" or the computation power in your programs. They're lots of small functions that work generically, all composed into larger functions to do the "real" work.
+
+It's a powerful way of architecting your code, and keeps you from creating huge functions copied and pasted with tiny differences between them.
+
+It can also help you test when your code is not tightly coupled. And it makes your code more reusable. You can just change the composition of your functions or add more tiny functions into the composition, rather than having all the code copied and pasted all over the codebase (for when you need it to do something similar but not quite the same as another function).
+
+
 
 
 
