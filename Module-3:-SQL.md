@@ -434,16 +434,92 @@ The following is the basic syntax that illustrates the use of the INSERT INTO SE
 # MySQL Clauses
 
 ### MySQL WHERE
+
+MySQL WHERE Clause is used with SELECT, INSERT, UPDATE and DELETE clause to filter the results. It specifies a specific position where you have to do the operation.
+
+      WHERE conditions;  
+
+      SELECT *  
+      FROM officers  
+      WHERE address = 'Mau';  
+
 ### MySQL DISTINCT
+
+MySQL DISTINCT clause is used to remove duplicate records from the table and fetch only the unique records. The DISTINCT clause is only used with the SELECT statement.
+
+      SELECT DISTINCT expressions  
+      FROM tables  
+      [WHERE conditions];  
+
 ### MySQL FROM
+
+The MySQL FROM Clause is used to select some records from a table. It can also be used to retrieve records from multiple tables using JOIN condition.
+
+      FROM table1  
+      [ { INNER JOIN | LEFT [OUTER] JOIN| RIGHT [OUTER] JOIN } table2  
+      ON table1.column1 = table2.column1 ]  
+
 ### MySQL ORDER BY
+
+The MYSQL ORDER BY Clause is used to sort the records in ascending or descending order.
+
+      SELECT expressions  
+      FROM tables  
+      [WHERE conditions]  
+      ORDER BY expression [ ASC | DESC ];  
+
 ### MySQL GROUP BY
+
+The MYSQL GROUP BY Clause is used to collect data from multiple records and group the result by one or more column. It is generally used in a SELECT statement.
+
+You can also use some aggregate functions like COUNT, SUM, MIN, MAX, AVG etc. on the grouped column.
+
+      SELECT expression1, expression2, ... expression_n,   
+      aggregate_function (expression)  
+      FROM tables  
+      [WHERE conditions]  
+      GROUP BY expression1, expression2, ... expression_n;  
+
 ### MySQL HAVING
+
+MySQL HAVING Clause is used with GROUP BY clause. It always returns the rows where condition is TRUE.
+
+      SELECT expression1, expression2, ... expression_n,   
+      aggregate_function (expression)  
+      FROM tables  
+      [WHERE conditions]  
+      GROUP BY expression1, expression2, ... expression_n  
+      HAVING condition;  
 
 # MySQL Privileges
 
+<h3 class="h4" style="line-height: 1.3em; font-family: erdana, helvetica, arial, sans-serif; color: rgb(97, 11, 75); font-size: 17px; font-weight: 500; margin-left: 0px; padding: 0px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: justify; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Privilege Levels</h3><p style="color: rgb(51, 51, 51); font-family: inter-regular, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: justify; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">MySQL supports the following privilege levels:</p>
+
+Privilege Level | Syntax | Descriptions
+-- | -- | --
+Global | GRANT ALLON *.*TO john@localhost; | It applies to all databases on MySQL server. We need to use *.* syntax for applying global privileges. Here, the user can query data from all databases and tables of the current server.
+Database | GRANT ALLON mydb.*TO john@localhost; | It applies to all objects in the current database. We need to use the db_name.* syntax for applying this privilege. Here, a user can query data from all tables in the given database.
+Table | GRANT DELETEON mydb.employeesTO john@localhsot; | It applies on all columns in a specified table. We need to use db_name.table_name syntax for assigning this privilege. Here, a user can query data from the given table of the specified database.
+Column | GRANT SELECT (col1), INSERT (col1, col2), UPDATE (col2)ON mydb.mytableTO john@localhost; | It applies on a single column of a table. Here, we must have to specify the column(s) name enclosed with parenthesis for each privilege. The user can select one column, insert values in two columns, and update only one column in the given table.
+Stored Routine | GRANT EXECUTEON PROCEDURE mydb.myprocedureTO john@localhost; | It applies to stored routines (procedure and functions). It contains CREATE ROUTINE, ALTER ROUTINE, EXECUTE, and GRANT OPTION privileges. Here, a user can execute the stored procedure in the current database.
+Proxy | GRANT PROXYON rootTO peter@localhost; | It enables one user to be a proxy for other users.
+
+
 ### MySQL Grant Privilege
+
+MySQL has a feature that provides many control options to the administrators and users on the database. We have already learned how to create a new user using [CREATE USER](https://www.javatpoint.com/mysql-create-user) statement in MySQL server. Now, we are going to learn about grant privileges to a user account. MySQL provides GRANT statements to give access rights to a user account.
+
+      GRANT privilege_name(s)   
+      ON object   
+      TO user_account_name; 
+
 ### MySQL Revoke Privilege
+
+The revoke statement enables system administrators to revoke privileges and roles to the MySQL user accounts so that they cannot use the assigned permission on the database in the past.
+
+REVOKE privilege_name(s)   
+ON object   
+FROM user_account_name;  
 
 # Control Flow Function
 
