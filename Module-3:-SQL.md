@@ -422,15 +422,6 @@ The following is the basic syntax that illustrates the use of the INSERT INTO SE
       WHERE condition;  umn_list)  
       VALUES (value_list);  
 
-# MySQL Indexes
-
-### MySQL Create Index
-### MySQL Drop Index
-### MySQL Show Indexes
-### MySQL Unique Index
-### MySQL Clustered Index
-### MySQL Clustered vs Non-Clustered Index
-
 # MySQL Clauses
 
 ### MySQL WHERE
@@ -521,76 +512,384 @@ REVOKE privilege_name(s)
 ON object   
 FROM user_account_name;  
 
-# Control Flow Function
-
-### MySQL IF()
-### MySQL IFNULL()
-### MySQL NULLIF()
-### MySQL CASE
-### MySQL IF Statement
-
 # MySQL Conditions
 
 ### MySQL AND
+
+The MySQL AND condition is used with SELECT, INSERT, UPDATE or DELETE statements to test two or more conditions in an individual query.
+
+      WHERE condition1  
+      AND condition2  
+      ...  
+      AND condition_n;
+
+
 ### MySQL OR
+
+The MySQL OR condition specifies that if you take two or more conditions then one of the conditions must be fulfilled to get the records as result.
+
+      WHERE condition1  
+      OR condition2  
+      ...  
+      OR condition_n;  
+
 ### MySQL AND OR
-### MySQL Boolean
+
+In MySQL, you can use AND & OR condition both together with the SELECT, INSERT, UPDATE and DELETE statement. While combine these conditions, you must be aware where to use round brackets so that the database know the order to evaluate each condition.
+
+      WHERE condition1  
+      AND condition2  
+      ...  
+      OR condition_n;  
+
 ### MySQL LIKE
+
+In MySQL, LIKE condition is used to perform pattern matching to find the correct result. It is used in SELECT, INSERT, UPDATE and DELETE statement with the combination of WHERE clause.
+
+      expression LIKE pattern [ ESCAPE 'escape_character' ]  
+
+* expression: It specifies a column or field.
+
+* pattern: It is a character expression that contains pattern matching.
+
+* escape_character: It is optional. It allows you to test for literal instances of a wildcard character such as % or _. If you do not provide the escape_character, [MySQL](https://www.javatpoint.com/mysql-tutorial) assumes that "\" is the escape_character.
+
 ### MySQL IN
+
+The MySQL IN condition is used to reduce the use of multiple OR conditions in a SELECT, INSERT, UPDATE and DELETE statement.
+
+expression IN (value1, value2, .... value_n);  
+
 ### MySQL ANY
+
+The ANY keyword is a MySQL operator that returns the Boolean value TRUE if the comparison is TRUE for ANY of the subquery condition. In other words, this keyword returns true if any of the subquery condition is fulfilled when the SQL query is executed. The ANY keyword must follow the comparison operator. It is noted that ALL SQL operator works related to ANY operator, but it returns true when all the subquery values are satisfied by the condition in MySQL.
+
+The ANY operator works like comparing the value of a table to each value in the result set provided by the subquery condition. And then, if it finds any value that matches at least one value/row of the subquery, it returns the TRUE result.
+
+      operand comparison_operator ANY (subquery)  
+
 ### MySQL Exists
+
+The EXISTS operator in MySQL is a type of Boolean operator which returns the true or false result. It is used in combination with a subquery and checks the existence of data in a subquery. It means if a subquery returns any record, this operator returns true. Otherwise, it will return false. The true value is always represented numeric value 1, and the false value represents 0. We can use it with SELECT, UPDATE, DELETE, INSERT statement.
+
+      SELECT col_names  
+      FROM tab_name  
+      WHERE [NOT] EXISTS (  
+          SELECT col_names   
+          FROM tab_name   
+          WHERE condition  
+      );  
+
 ### MySQL NOT
+
+The MySQL NOT condition is opposite of MySQL IN condition. It is used to negate a condition in a SELECT, INSERT, UPDATE or DELETE statement.
+
+      NOT condition  
+
 ### MySQL Not Equal
+
+MySQL Not Equal is an inequality operator that used for returning a set of rows after comparing two expressions that are not equal. The MySQL contains two types of Not Equal operator, which are (< >) and (! =).
+
+The Not Equal operators in MySQL works the same to perform an inequality test between two expressions. They always give the same result. However, they contain one difference that “< >” follows the ISO standard whereas “!=” does not follow ISO standard.
+
 ### MySQL IS NULL
+
+MySQL IS NULL condition is used to check if there is a NULL value in the expression. It is used with SELECT, INSERT, UPDATE and DELETE statement.
+
+expression IS NULL  
+
 ### MySQL IS NOT NULL
+
+MySQL IS NOT NULL condition is used to check the NOT NULL value in the expression. It is used with SELECT, INSERT, UPDATE and DELETE statements.
+
+      expression IS NOT NULL  
+
 ### MySQL BETWEEN
+
+The MYSQL BETWEEN condition specifies how to retrieve values from an expression within a specific range. It is used with SELECT, INSERT, UPDATE and DELETE statement.
+
+      expression BETWEEN value1 AND value2;   
 
 # MySQL Join
 
+MySQL JOINS are used with SELECT statement. It is used to retrieve data from multiple tables. It is performed whenever you need to fetch records from two or more tables.
+
+There are three types of MySQL joins:
+
+* MySQL INNER JOIN (or sometimes called simple join)
+* MySQL LEFT OUTER JOIN (or sometimes called LEFT JOIN)
+* MySQL RIGHT OUTER JOIN (or sometimes called RIGHT JOIN)
+
 ### MySQL JOIN
 ### MySQL Inner Join
+
+The MySQL INNER JOIN is used to return all rows from multiple tables where the join condition is satisfied. It is the most common type of join.
+
+![image](https://user-images.githubusercontent.com/78845422/224614962-7b7ea004-40c4-4ccb-b599-689fd35bc2ac.png)
+
+      SELECT columns  
+      FROM table1   
+      INNER JOIN table2  
+      ON table1.column = table2.column;  
+
 ### MySQL Left Join
+
+The LEFT OUTER JOIN returns all rows from the left hand table specified in the ON condition and only those rows from the other table where the join condition is fulfilled.
+
+![image](https://user-images.githubusercontent.com/78845422/224615029-255696b6-a9a7-4a6b-9cf6-0f817cd6cfde.png)
+
+      SELECT columns  
+      FROM table1  
+      LEFT [OUTER] JOIN table2  
+      ON table1.column = table2.column;
+
 ### MySQL Right Join
+
+The MySQL Right Outer Join returns all rows from the RIGHT-hand table specified in the ON condition and only those rows from the other table where he join condition is fulfilled.
+
+![image](https://user-images.githubusercontent.com/78845422/224615147-704b0e5e-61bc-4d6f-88b1-7b52f3f3d770.png)
+
+      SELECT columns  
+      FROM table1  
+      RIGHT [OUTER] JOIN table2  
+      ON table1.column = table2.column;  
+
 ### MySQL CROSS JOIN
+
+MySQL CROSS JOIN is used to combine all possibilities of the two or more tables and returns the result that contains every row from all contributing tables. The CROSS JOIN is also known as CARTESIAN JOIN, which provides the Cartesian product of all associated tables. The Cartesian product can be explained as all rows present in the first table multiplied by all rows present in the second table. It is similar to the Inner Join, where the join condition is not available with this clause.
+
+We can understand it with the following visual representation where CROSS JOIN returns all the records from table1 and table2, and each row is the combination of rows of both tables.
+
+![image](https://user-images.githubusercontent.com/78845422/224615328-4c2c6bf2-66ca-4ad7-ba6b-9d04189f557f.png)
+
+      SELECT column-lists  
+      FROM table1  
+      CROSS JOIN table2;  
+
 ### MySQL SELF JOIN
-### MySQL DELETE JOIN
-### MySQL Update Join
-### MySQL EquiJoin
-### MySQL Natural Join
-### Left Join vs Right Join
-### MySQL Union vs Join
+
+A SELF JOIN is a join that is used to join a table with itself. In the previous sections, we have learned about the joining of the table with the other tables using different JOINS, such as INNER, LEFT, RIGHT, and CROSS JOIN. However, there is a need to combine data with other data in the same table itself. In that case, we use Self Join.
+
+      Select … FROM student AS S1   
+      INNER JOIN student AS S2;  
 
 # MySQL Key
 
 ### MySQL Unique Key
+
+A unique key in MySQL is a single field or combination of fields that ensure all values going to store into the column will be unique. It means a column cannot stores duplicate values. For example, the email addresses and roll numbers of students in the "student_info" table or contact number of employees in the "Employee" table should be unique.
+
+      CREATE TABLE table_name(  
+          col1 datatype,  
+          col2 datatype UNIQUE,  
+          ...  
+      );  
+
 ### MySQL Primary Key
+
+MySQL primary key is a single or combination of the field, which is used to identify each record in a table uniquely. If the column contains primary key constraints, then it cannot be null or empty. A table may have duplicate columns, but it can contain only one primary key. It always contains unique value into a column.
+
+      CREATE TABLE table_name(  
+          col1 datatype PRIMARY KEY,  
+          col2 datatype,  
+          ...  
+      );  
+
 ### MySQL Foreign Key
+
+The foreign key is used to link one or more than one table together. It is also known as the referencing key. A foreign key matches the primary key field of another table. It means a foreign key field in one table refers to the primary key field of the other table. It identifies each row of another table uniquely that maintains the referential integrity in MySQL.
+
+      [CONSTRAINT constraint_name]  
+          FOREIGN KEY [foreign_key_name] (col_name, ...)  
+          REFERENCES parent_tbl_name (col_name,...)  
+          ON DELETE referenceOption  
+          ON UPDATE referenceOption  
+
 ### MySQL Composite Key
 
-# MySQL Triggers
+A composite key in MySQL is a combination of two or more than two columns in a table that allows us to identify each row of the table uniquely. It is a type of candidate key which is formed by more than one column. MySQL guaranteed the uniqueness of the column only when they are combined. If they have taken individually, the uniqueness cannot maintain.
 
-### MySQL Trigger
-### MySQL Create Trigger
-### MySQL Show Trigger
-### MySQL DROP Trigger
-### Before Insert Trigger
-### After Insert Trigger
-### MySQL BEFORE UPDATE Trigger
-### MySQL AFTER UPDATE Trigger
-### MySQL BEFORE DELETE Trigger
-### MySQL AFTER DELETE Trigger
+      CREATE TABLE Product (  
+          Prod_ID int NOT NULL,   
+          Name varchar(45),   
+          Manufacturer varchar(45),  
+          PRIMARY KEY(Name, Manufacturer)  
+      );  
 
 # Aggregate Functions
 
 ### MySQL Aggregate Functions
+
+MySQL's aggregate function is used to perform calculations on multiple values and return the result in a single value like the average of all values, the sum of all values, and maximum & minimum value among certain groups of values. We mostly use the aggregate functions with [SELECT statements](https://www.javatpoint.com/mysql-select) in the data query languages.
+
 ### MySQL count()
+
+MySQL count() function is used to returns the count of an expression. It allows us to count all rows or only some rows of the table that matches a specified condition. It is a type of aggregate function whose return type is BIGINT. This function returns 0 if it does not find any matching rows.
+
+      SELECT COUNT (aggregate_expression)    
+      FROM table_name    
+      [WHERE conditions];   
+
 ### MySQL sum()
+
+The MySQL sum() function is used to return the total summed value of an expression. It returns NULL if the result set does not have any rows. It is one of the kinds of aggregate functions in MySQL.
+
+      SELECT SUM(aggregate_expression)    
+      FROM tables    
+      [WHERE conditions];  
+
 ### MySQL avg()
+
+The MySQL avg() is an aggregate function used to return the average value of an expression in various records.
+
+      SELECT AVG(aggregate_expression)    
+      FROM tables    
+      [WHERE conditions];  
+
 ### MySQL min()
+
+The MIN() function in MySQL is used to return the minimum value in a set of values from the table. It is an aggregate function that is useful when we need to find the smallest number, selecting the least expensive product, etc.
+
+      SELECT MIN ( DISTINCT aggregate_expression)  
+      FROM table_name(s)  
+      [WHERE conditions];  
+
 ### MySQL max()
+
+The MySQL MAX() function is used to return the maximum value in a set of values of an expression. This aggregate function is useful when we need to find the maximum number, selecting the most expensive product, or getting the largest payment to the customer from your table.
+
+      SELECT MAX(DISTINCT aggregate_expression)    
+      FROM table_name(s)    
+      [WHERE conditions];  
+
 ### MySQL GROUP_CONCAT()
+
+The GROUP_CONCAT() function in MySQL is a type of an aggregate function. This function is used to concatenate string from multiple rows into a single string using various clauses. If the group contains at least one non-null value, it always returns a string value. Otherwise, you will get a null value.
+
+     GROUP_CONCAT(  
+          DISTINCT expression  
+          ORDER BY expression  
+          SEPARATOR sep  
+      );  
+
 ### MySQL first()
+
+The MySQL first function is used to return the first value of the selected column. Here, we use limit clause to select first record or more.
+
+     SELECT column_name  
+     FROM table_name  
+     LIMIT 1; 
+
 ### MySQL last()
+
+MySQL last function is used to return the last value of the selected column.
+
+      SELECT column_name  
+      FROM table_name  
+      ORDER BY column_name DESC  
+      LIMIT 1;
 
 # String functions
 
+String functions
+are used to perform an operation on input string and return an output string.
+Following are the string functions defined in SQL:
+
+ASCII(): This function is used to find the ASCII value of a character.
+      Syntax: SELECT ascii('t');
+      Output: 116
+CHAR_LENGTH(): Doesn’t work for SQL Server. Use LEN() for SQL Server. This function is used to find the length of a word.
+      Syntax: SELECT char_length('Hello!');
+      Output: 6
+CHARACTER_LENGTH(): Doesn’t work for SQL Server. Use LEN() for SQL Server. This function is used to find the length of a line.
+      Syntax: SELECT CHARACTER_LENGTH('geeks for geeks');
+      Output: 15
+CONCAT(): This function is used to add two words or strings.
+      Syntax: SELECT 'Geeks' || ' ' || 'forGeeks' FROM dual;
+      Output: ‘GeeksforGeeks’
+CONCAT_WS(): This function is used to add two words or strings with a symbol as concatenating symbol.
+      Syntax: SELECT CONCAT_WS('_', 'geeks', 'for', 'geeks');
+      Output: geeks_for_geeks
+FIND_IN_SET(): This function is used to find a symbol from a set of symbols.
+      Syntax: SELECT FIND_IN_SET('b', 'a, b, c, d, e, f');
+      Output: 2
+FORMAT(): This function is used to display a number in the given format.
+      Syntax: Format("0.981", "Percent");
+      Output: ‘98.10%’
+INSERT(): This function is used to insert the data into a database. 
+      Syntax: INSERT INTO database (geek_id, geek_name) VALUES (5000, 'abc');
+      Output: successfully updated
+INSTR(): This function is used to find the occurrence of an alphabet.
+      Syntax: INSTR('geeks for geeks', 'e');
+      Output: 2 (the first occurrence of ‘e’)
+      Syntax: INSTR('geeks for geeks', 'e', 1, 2 );
+      Output: 3 (the second occurrence of ‘e’)
+LCASE(): This function is used to convert the given string into lower case.
+      Syntax: LCASE ("GeeksFor Geeks To Learn");
+      Output: geeksforgeeks to learn
+LEFT(): This function is used to SELECT a sub string from the left of given size or characters.
+      Syntax: SELECT LEFT('geeksforgeeks.org', 5);
+      Output: geeks
+LENGTH(): This function is used to find the length of a word.
+      Syntax: LENGTH('GeeksForGeeks');
+      Output: 13
+LOCATE(): This function is used to find the nth position of the given word in a string.
+      Syntax: SELECT LOCATE('for', 'geeksforgeeks', 1);
+      Output: 6
+LOWER(): This function is used to convert the upper case string into lower case.
+      Syntax: SELECT LOWER('GEEKSFORGEEKS.ORG');
+      Output: geeksforgeeks.org
+LPAD(): This function is used to make the given string of the given size by adding the given symbol.
+      Syntax: LPAD('geeks', 8, '0');
+      Output: 000geeks
+LTRIM(): This function is used to cut the given sub string from the original string.
+      Syntax: LTRIM('123123geeks', '123');
+      Output: geeks
+MID(): This function is to find a word from the given position and of the given size.
+      Syntax: Mid ("geeksforgeeks", 6, 2);
+      Output: for
+POSITION(): This function is used to find position of the first occurrence of the given alphabet.
+      Syntax: SELECT POSITION('e' IN 'geeksforgeeks');
+      Output: 2
+REPEAT(): This function is used to write the given string again and again till the number of times mentioned.
+      Syntax: SELECT REPEAT('geeks', 2);
+      Output: geeksgeeks
+REPLACE(): This function is used to cut the given string by removing the given sub string.
+      Syntax: REPLACE('123geeks123', '123');
+      Output: geeks
+REVERSE(): This function is used to reverse a string.
+      Syntax: SELECT REVERSE('geeksforgeeks.org');
+      Output: ‘gro.skeegrofskeeg’
+RIGHT(): This function is used to SELECT a sub string from the right end of the given size.
+      Syntax: SELECT RIGHT('geeksforgeeks.org', 4);
+      Output: ‘.org’
+RPAD(): This function is used to make the given string as long as the given size by adding the given symbol on the right.
+      Syntax: RPAD('geeks', 8, '0');
+      Output: ‘geeks000’
+RTRIM(): This function is used to cut the given sub string from the original string.
+      Syntax: RTRIM('geeksxyxzyyy', 'xyz');
+      Output: ‘geeks’
+SPACE(): This function is used to write the given number of spaces.
+      Syntax: SELECT SPACE(7);
+      Output: ‘       ‘
+STRCMP(): This function is used to compare 2 strings.
+      If string1 and string2 are the same, the STRCMP function will return 0.
+      If string1 is smaller than string2, the STRCMP function will return -1.
+      If string1 is larger than string2, the STRCMP function will return 1.
+      Syntax: SELECT STRCMP('google.com', 'geeksforgeeks.com');
+      Output: -1
+SUBSTR(): This function is used to find a sub string from the a string from the given position.
+      Syntax:SUBSTR('geeksforgeeks', 1, 5);
+      Output: ‘geeks’
+SUBSTRING(): This function is used to find an alphabet from the mentioned size and the given string.
+      Syntax: SELECT SUBSTRING('GeeksForGeeks.org', 9, 1);
+      Output: ‘G’
+SUBSTRING_INDEX(): This function is used to find a sub string before the given symbol.
+      Syntax: SELECT SUBSTRING_INDEX('www.geeksforgeeks.org', '.', 1);
+      Output: ‘www’
+TRIM(): This function is used to cut the given symbol from the string.
+      Syntax: TRIM(LEADING '0' FROM '000123');
+      Output: 123
+UCASE(): This function is used to make the string in upper case.
+      Syntax: UCASE ("GeeksForGeeks");
+      Output:GEEKSFORGEEKS
