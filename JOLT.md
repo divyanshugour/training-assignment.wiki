@@ -25,15 +25,51 @@ Used to remove fields or objects from a JSON. Its use consists in navigating the
 Used to transform simple fields and objects into lists of objects and vice-versa.
 
 ### 6. modify-default-beta
+
+Used to add values ​​and apply functions to a JSON.
+
 ### 7. modify-overwrite-beta
+
+Used to override values ​​and apply functions to a JSON.
 
 # Wild cards that we use for the transformations are:
 
 ### ' * '
+
+References all fields and objects in a JSON without having to make their names explicit in the transformation.
+
+Usage: LHS
+Operations: shift, remove, cardinality, modify-default-beta e modify-overwrite-beta
+
 ### ' & '
+
+It uses the content of what is declared in the LHS to compose the structure of the output JSON, without the need to make this content explicit in the transformation. This wildcard is based on the navigation made during the transformation.
+
+Usage: RHS
+Operation: shift
+
 ### ' $ '
+
+References the name of a field or object contained in the input JSON to be used as the value of a field or object in the output JSON.
+
+Usage: LHS
+Operations: shift
+
 ### ' # '
+
+If used in LHS, it has the function of entering values ​​manually in the output JSON.
+
+In RHS, on the other hand, it is applicable only to create lists and has the function of grouping certain content of the input JSON within the list to be created.
+
+Usage: LHS e RHS
+Operations: shift
+
 ### ' | '
+
+It allows referencing multiple fields or objects of an input JSON so that, regardless of the name of the field or object, its value is allocated to the same destination in the output JSON.
+
+Usage: LHS
+Operations: shift
 
 # Example
 
