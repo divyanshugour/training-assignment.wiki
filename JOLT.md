@@ -32,6 +32,41 @@ Used to add values ​​and apply functions to a JSON.
 
 Used to override values ​​and apply functions to a JSON.
 
+Example:
+
+Input JSON:
+
+     {  
+         "fullName": "Vitor Aquiles Sordi"
+     }
+
+Output JSON:
+
+     {  
+         "name": "Vitor",  
+         "lastName": "Sordi"
+     }
+
+Transformation:
+
+     [
+       {
+         "operation": "modify-overwrite-beta",
+         "spec": {
+           "fullName": "=split(' ',@(1,fullName))",
+           "name": "=firstElement(@(1,fullName))",
+           "lastName": "=lastElement(@(1,fullName))"
+         }
+       },
+       {
+         "operation": "remove",
+         "spec": {
+           "fullName": ""
+         }
+       }
+     ]
+
+
 # Wild cards that we use for the transformations are:
 
 ### ' * '
@@ -123,3 +158,153 @@ Our transformation will be:
          }
        }
      ]
+
+
+
+
+
+# Special Transfromations:
+
+### 1. When you traverse a list of maps using * and & wildcard you will get idexes as a key
+
+Input Json:
+
+     {
+       "product": [
+         {
+           "name": "Product Example",
+           "value": 10,
+           "weight": 25
+         },
+         {
+           "name": "Product Example 2",
+           "value": 20,
+           "weight": 55
+         }
+       ]
+     }
+
+Transformation:
+
+     [
+       {
+         "operation": "shift",
+         "spec": {
+           "product": {
+             "*": "product.&"
+           }
+         }
+       }
+     ]
+
+Output Json:
+
+     {
+       "product" : {
+         "0" : {
+           "name" : "Product Example",
+           "value" : 10,
+           "weight" : 25
+         },
+         "1" : {
+           "name" : "Product Example 2",
+           "value" : 20,
+           "weight" : 55
+         }
+       }
+     }
+
+### 2. String Concatantion in shift operator
+
+Input Json:
+
+     {
+       "Rating": 1,
+       "SecondaryRatings": {
+         "Design": 4,
+         "Price": 2,
+         "RatingDimension3": 1
+       } 
+     }
+
+Transformation:
+
+     [
+       {
+         "operation": "shift",
+         "spec": {
+           "Rating": "rating-primary",
+           //
+            // Turn all the SecondaryRatings into prefixed data
+            // like "rating-Design" : 4
+           "SecondaryRatings": {
+             // the "&" in "rating-&" means go up the tree 0 levels,
+              // grab what is ther and subtitute it in
+              "*": "rating-&"
+           }
+         }
+       }
+     ]
+
+Output Json:
+
+     {
+       "rating-primary" : 1,
+       "rating-Design" : 4,
+       "rating-Price" : 2,
+       "rating-RatingDimension3" : 1
+     }
+
+### 3.
+
+Input Json:
+Transformation:
+Output Json:
+
+### 4.
+
+Input Json:
+Transformation:
+Output Json:
+
+### 5.
+
+Input Json:
+Transformation:
+Output Json:
+
+### 6.
+
+Input Json:
+Transformation:
+Output Json:
+
+### 7.
+
+Input Json:
+Transformation:
+Output Json:
+
+### 8.
+
+Input Json:
+Transformation:
+Output Json:
+
+### 9.
+
+Input Json:
+Transformation:
+Output Json:
+
+### 10.
+
+Input Json:
+Transformation:
+Output Json:
+
+### 11.
+
+Input Json:
+Transformation:
+Output Json:
