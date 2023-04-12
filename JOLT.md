@@ -1,6 +1,6 @@
 # What is Jolt?
 
-### Jolt is a platform or software that we use to transform one JSON format into another JSON format. We are specifications that we called 'spec' according to which our one format is converted into another format.
+Jolt is a platform or software that we use to transform one JSON format into another JSON format. We are specifications that we called 'spec' according to which our one format is converted into another format.
 
 # Operations that we can perform using Jolt:
 
