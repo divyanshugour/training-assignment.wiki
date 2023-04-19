@@ -255,11 +255,44 @@ Output Json:
        "rating-RatingDimension3" : 1
      }
 
-### 3.
+### 3. If want to change key name but not the data present inside that map
 
 Input Json:
+
+```
+{
+  "SecondaryRatings": {
+    "Design": 4,
+    "Price": 2,
+    "RatingDimension3": 1
+  }
+}
+```
+
 Transformation:
+
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "SecondaryRatings": "Rating"
+    }
+  }
+]
+```
+
 Output Json:
+
+```
+{
+  "Rating" : {
+    "Design" : 4,
+    "Price" : 2,
+    "RatingDimension3" : 1
+  }
+}
+```
 
 ### 4.
 
