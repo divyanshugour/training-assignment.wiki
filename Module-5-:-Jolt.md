@@ -99,6 +99,13 @@ In RHS, on the other hand, it is applicable only to create lists and has the fun
 Usage: LHS e RHS
 Operations: shift
 
+### ' @ '
+
+References the value of a field or object contained in the input JSON, but has different effects depending on its usage.
+
+Usage: LHS e RHS
+Operations: shift (LHS e RHS), modify-overwrite-beta (RHS) e modify-overwrite-beta (RHS).
+
 ### ' | '
 
 It allows referencing multiple fields or objects of an input JSON so that, regardless of the name of the field or object, its value is allocated to the same destination in the output JSON.
