@@ -113,6 +113,29 @@ It allows referencing multiple fields or objects of an input JSON so that, regar
 Usage: LHS
 Operations: shift
 
+# Functio that we use with modify-overwrite-beta and modify-default-beta operations:
+
+### Functions for Lists:
+* **=append:** Appends a value to the end of a list.
+* **=prepend:** Prepends a value to the beginning of a list.
+* **=size:** Returns the size or length of a list.
+* **=firstElement:** Returns the first element of a list.
+* **=lastElement:** Returns the last element of a list.
+* **=sort:** Sorts a list of values in ascending order.
+* **=reverse:** Reverses the order of elements in a list.
+* **=distinct:** Removes duplicate elements from a list.
+* **=slice:** Extracts a sub-list based on start and end indices.
+
+### Functions for Strings:
+
+* **=concat:** Concatenates multiple strings together.
+* **=substring:** Extracts a substring based on start and end indices.
+* **=toUpperCase:** Converts a string to uppercase.
+* **=toLowerCase:** Converts a string to lowercase.
+* **=trim**: Removes leading and trailing whitespace from a string.
+* **=replace:** Replaces occurrences of a specified substring with another substring.
+* **=split:** Splits a string into an array based on a delimiter.
+
 # Example
 
 We have an input JSON containing information about Clients:
